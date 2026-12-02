@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gerenciamento de Eletivas | Dom Ungarelli</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topo">
+    <div class="marca"><div class="simbolo">E</div><div><strong>Eletivas</strong><span>Centro Educa Mais Dom Ungarelli</span></div></div>
+    <nav>
+      <button class="nav-btn ativo" data-tela="aluno">Área do aluno</button>
+      <button class="nav-btn" data-tela="professor">Área do professor</button>
+    </nav>
+  </header>
+
+  <main class="container">
+    <section class="boas-vindas">
+      <div><span class="etiqueta">PLATAFORMA ESCOLAR</span><h1>Escolha sua próxima<br><span>experiência de aprendizagem.</span></h1>
+      <p>Consulte as eletivas disponíveis e faça sua inscrição de maneira simples.</p></div>
+      <div class="ilustracao">📚<span>✦</span></div>
+    </section>
+
+    <section id="tela-aluno" class="tela">
+      <div class="cabecalho-secao"><div><h2>Eletivas disponíveis</h2><p>Encontre uma atividade e faça sua inscrição.</p></div><span id="contador" class="contador">0 eletivas</span></div>
+      <div class="barra-pesquisa"><span>⌕</span><input id="busca" type="search" placeholder="Pesquisar eletiva..."></div>
+      <div id="lista-eletivas" class="grade"></div>
+      <section class="minhas-inscricoes"><h2>Minhas inscrições</h2><p>Confira as eletivas nas quais você se inscreveu neste dispositivo.</p><div id="lista-inscricoes"></div></section>
+    </section>
+
+    <section id="tela-professor" class="tela escondido">
+      <div class="cabecalho-secao"><div><h2>Gerenciamento de eletivas</h2><p>Cadastre, altere ou remova as atividades oferecidas.</p></div></div>
+      <div class="painel">
+        <form id="form-eletiva" class="formulario">
+          <h3 id="titulo-form">Cadastrar nova eletiva</h3>
+          <input type="hidden" id="eletiva-id">
+          <label>Nome da eletiva<input id="nome-eletiva" required maxlength="60" placeholder="Ex.: Robótica Criativa"></label>
+          <label>Professor responsável<input id="professor-eletiva" required maxlength="60" placeholder="Nome do professor"></label>
+          <label>Descrição<textarea id="descricao-eletiva" required maxlength="250" rows="3" placeholder="Conte um pouco sobre a atividade..."></textarea></label>
+          <label>Vagas disponíveis<input id="vagas-eletiva" type="number" min="1" max="100" value="30" required></label>
+          <div class="acoes-form"><button class="botao primario" type="submit" id="salvar-btn">Cadastrar eletiva</button><button class="botao secundario escondido" type="button" id="cancelar-edicao">Cancelar</button></div>
+        </form>
+        <div class="resumo"><div class="resumo-card"><span>Total de eletivas</span><strong id="total-eletivas">0</strong></div><div class="resumo-card"><span>Inscrições realizadas</span><strong id="total-inscricoes">0</strong></div></div>
+      </div>
+      <h3 class="subtitulo">Eletivas cadastradas</h3>
+      <div id="gerenciar-lista" class="lista-gerenciar"></div>
+    </section>
+  </main>
+  <footer>Projeto demonstrativo • Gerenciamento de Eletivas Escolares</footer>
+
+  <dialog id="modal-inscricao">
+    <form id="form-inscricao" method="dialog">
+      <button type="button" class="fechar" id="fechar-modal" aria-label="Fechar">×</button>
+      <span class="etiqueta">INSCRIÇÃO</span><h2 id="modal-titulo">Inscreva-se</h2>
+      <p id="modal-descricao"></p>
+      <input type="hidden" id="modal-eletiva-id">
+      <label>Nome completo<input id="aluno-nome" required maxlength="80" placeholder="Digite seu nome"></label>
+      <label>Turma<input id="aluno-turma" required maxlength="30" placeholder="Ex.: 1º ano A"></label>
+      <button class="botao primario largura-total" type="submit">Confirmar inscrição</button>
+    </form>
+  </dialog>
+  <script src="script.js"></script>
+</body>
+</html>
